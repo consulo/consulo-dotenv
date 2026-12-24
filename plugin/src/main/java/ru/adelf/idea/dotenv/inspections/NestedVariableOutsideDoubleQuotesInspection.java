@@ -6,7 +6,6 @@ import consulo.document.util.TextRange;
 import consulo.dotenv.inspection.DotEnvLocalInspectionTool;
 import consulo.dotenv.localize.DotEnvLocalize;
 import consulo.language.editor.inspection.*;
-import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiElementVisitor;
 import consulo.language.psi.PsiFile;
@@ -69,7 +68,7 @@ public class NestedVariableOutsideDoubleQuotesInspection extends DotEnvLocalInsp
                 TextRange range = findUnquotedRange(value);
                 if (range != null) {
                     PsiFile file = value.getContainingFile();
-                    Document document = PsiDocumentManager.getInstance(project).getDocument(file);
+                    Document document = file.getFileDocument();
                     if (document != null) {
                         document.replaceString(
                             value.getTextRange().getStartOffset() + range.getStartOffset(),
